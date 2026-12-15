@@ -1,12 +1,8 @@
-const { withSentryConfig } = require("@sentry/nextjs");
+const { withSentryConfig } = require("@sentry/nextjs/config");
 
 const nextConfig = {
   /* config options here */
   output: "export",
-  swcMinify: false,
-  typescript: {
-    ignoreBuildErrors: true,
-  },
 };
 
 module.exports = withSentryConfig(nextConfig, {

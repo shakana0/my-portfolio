@@ -1,17 +1,13 @@
 "use client";
 
 import * as React from "react";
-const NextThemesProvider = dynamic(
-  () => import("next-themes").then((e) => e.ThemeProvider),
-  {
-    ssr: false,
-  }
-);
-
-// import { type ThemeProviderProps } from 'next-themes/dist/types'
-import { type ThemeProviderProps } from "next-themes";
-import dynamic from "next/dynamic";
+import { MotionConfig } from "framer-motion";
+import { ThemeProvider as NextThemesProvider, type ThemeProviderProps } from "next-themes";
 
 export function ThemeProvider({ children, ...props }: ThemeProviderProps) {
-  return <NextThemesProvider {...props}>{children}</NextThemesProvider>;
+  return (
+    <NextThemesProvider {...props}>
+      <MotionConfig reducedMotion="user">{children}</MotionConfig>
+    </NextThemesProvider>
+  );
 }

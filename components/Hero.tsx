@@ -1,66 +1,51 @@
-import React from "react";
-import { Spotlight } from "./ui/Spotlight";
-import { cn } from "@/lib/utils";
-import { TextGenerateEffect } from "./ui/TextGenerateEffect";
-import MagicButton from "./ui/MagicButton";
-import { FaLocationArrow } from "react-icons/fa";
+import { hero } from "@/data";
+import FadeInSection from "./FadeInSection";
 
 const Hero = () => {
   return (
-    <div className="pb-20 pt-36">
-      <div className="">
-        <Spotlight
-          className="-top-40 -left-10 md:-left-32 md:-top-20 h-screen"
-          fill="white"
-        />
-        <Spotlight
-          className="-top-10 left-full h-[80vh] w-[50vw]"
-          fill="purple"
-        />
-        <Spotlight
-          className="left-80 top-28 h-[80vh] w-[50vw]"
-          fill="blue"
-        />{" "}
-      </div>
-      <div className=" flex h-[50rem] w-full items-center justify-center bg-white dark:bg-black-100 bg-grid absolute top-0 left-0">
-        <div
-          className={cn(
-            "absolute inset-0",
-            "[background-size:40px_40px]",
-            "[background-image:linear-gradient(to_right,rgba(255,255,255,0.1)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.1)_1px,transparent_1px)]",
-            "bg-black-100",
-          )}
-        />
-        {/* Radial gradient for the container to give a faded look */}
-        <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-black-100 [mask-image:radial-gradient(ellipse_at_center,transparent_20%,black)]"></div>
-      </div>
-      <div className="flex justify-center relative mb-20 z-10">
-        <div className="max-w-[89vw] md:max-w-2xl lg:max-w-[60vw] flex flex-col items-center justify-center">
-          <h2 className="uppercase tracking-widest text-xs text-center text-blue-100 max-w-80">
-            Scalable Systems, Rooted in Clean Design
-          </h2>
-          <TextGenerateEffect
-            words="From Scalable APIs to Cloud-Native Architectures"
-            className="text-center text-[40px] md:text-5xl lg:text-6xl"
-          />
-          <p className="text-center md:tracking-wider mt-6 mb-6 text-sm md:text-lg lg:text-2xl">
-            Hi! I&apos;m Shakana – a Full-stack Developer & Cloud Native
-            Engineer | .NET, Azure & React
-            <br />
-            Specializing in resilient architecture, API optimization, and
-            engineering leadership.
-          </p>
-
-          <a href="#projects">
-            <MagicButton
-              title="Show my work"
-              icon={<FaLocationArrow />}
-              position="right"
-            />
+    <FadeInSection className="flex flex-wrap items-center gap-14 pb-[88px] pt-24">
+      <div className="min-w-0 flex-[999_1_520px]">
+        <p className="mb-5 font-mono text-[13px] uppercase tracking-[0.06em] text-accent">
+          {hero.eyebrow}
+        </p>
+        <h1 className="mb-6 max-w-[640px] text-[40px] font-semibold leading-[1.1] tracking-[-0.02em] text-fg md:text-[52px]">
+          {hero.heading}
+        </h1>
+        <p className="mb-8 max-w-[600px] text-lg text-muted md:text-[19px]">
+          {hero.description}
+        </p>
+        <div className="mb-8 flex flex-wrap gap-3">
+          <a
+            href={hero.ctaPrimary.href}
+            className="inline-flex min-h-12 items-center rounded-[10px] bg-accent px-[22px] font-medium text-on-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          >
+            {hero.ctaPrimary.label}
+          </a>
+          <a
+            href={hero.ctaSecondary.href}
+            className="inline-flex min-h-12 items-center rounded-[10px] border border-line px-[22px] font-medium text-fg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          >
+            {hero.ctaSecondary.label}
           </a>
         </div>
+        <p className="font-mono text-[13px] text-muted">{hero.meta}</p>
       </div>
-    </div>
+
+      <figure className="m-0 min-w-0 flex-[1_1_360px] rounded-[14px] border border-line bg-surface p-7">
+        <figcaption className="mb-5 font-mono text-xs uppercase tracking-[0.06em] text-muted">
+          {hero.diagramCaption}
+        </figcaption>
+        <div className="ml-1.5 flex flex-col gap-[22px] border-l border-dashed border-accent pl-[22px]">
+          {hero.diagramSteps.map((step) => (
+            <div key={step.title} className="relative">
+              <span className="absolute -left-[28px] top-[7px] h-[11px] w-[11px] rounded-sm bg-accent" />
+              <div className="font-semibold text-fg">{step.title}</div>
+              <div className="text-sm text-muted">{step.description}</div>
+            </div>
+          ))}
+        </div>
+      </figure>
+    </FadeInSection>
   );
 };
 
