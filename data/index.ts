@@ -89,7 +89,7 @@ export const selectedWork: WorkCase[] = [
     tag: "CASE 01 · CAF / LANDING ZONE",
     title: "Landing-zone readiness",
     description:
-      "Preparing our team's move into a new Corp landing zone. I led the team's gap analysis and network design, working with the central cloud team.",
+      "Getting a team's workloads ready for an Azure landing zone. I led the gap analysis and network design, working with the central cloud team",
     bullets: [
       "Resource Graph baseline against the landing zone's Deny policies",
       "Reusable Bicep modules for subnets, NSGs and an internal Container Apps environment",
