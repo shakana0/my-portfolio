@@ -1,21 +1,33 @@
-import localFont from "next/font/local";
+import { IBM_Plex_Sans, IBM_Plex_Mono } from "next/font/google";
 import type { Metadata } from "next";
 import "./globals.css";
 import { ThemeProvider } from "./provider";
 
-export const geistMono = localFont({
-  src: "../app/fonts/GeistMono-Regular.woff2",
-  variable: "--font-geist-mono",
+const ibmPlexSans = IBM_Plex_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-ibm-plex-sans",
+});
+
+const ibmPlexMono = IBM_Plex_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-ibm-plex-mono",
 });
 
 export const metadata: Metadata = {
-  title: "Shakana's Portfolio",
+  title: "Shakana Jamal Moalin – Cloud & Platform Engineer",
   description:
-    "Hi, I'm Shakana Jamal Moalin – a frontend and fullstack developer passionate about clean design, secure web applications, and user-friendly experiences. I specialize in React, Next.js, TypeScript, and .NET. Explore my projects and discover how I bring ideas to life through code.",
+    "Azure, Bicep and CI/CD. Landing zone readiness, WAF as code and Data Factory CI/CD.",
   icons: {
     icon: "/plant.svg",
     shortcut: "/plant.svg",
     apple: "/plant.svg",
+  },
+  openGraph: {
+    title: "Shakana Jamal Moalin – Cloud & Platform Engineer",
+    description:
+      "Azure, Bicep and CI/CD. Landing zone readiness, WAF as code and Data Factory CI/CD.",
   },
 };
 
@@ -25,7 +37,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={geistMono.variable}>
+    <html
+      lang="en"
+      className={`${ibmPlexSans.variable} ${ibmPlexMono.variable}`}
+      suppressHydrationWarning
+    >
       <body>
         <ThemeProvider
           attribute="class"

@@ -1,153 +1,213 @@
-export const navItems = [
-    { name: "About", link: "#about" },
-    { name: "Projects", link: "#projects" },
-    { name: "Contact", link: "#contact" },
+export type NavItem = { name: string; link: string };
+
+export type HeroDiagramStep = { title: string; description: string };
+
+export type Hero = {
+  eyebrow: string;
+  heading: string;
+  description: string;
+  ctaPrimary: { label: string; href: string };
+  ctaSecondary: { label: string; href: string };
+  meta: string;
+  diagramCaption: string;
+  diagramSteps: HeroDiagramStep[];
+};
+
+export type WorkCase = {
+  tag: string;
+  title: string;
+  description: string;
+  bullets: string[];
+  metricValue: string;
+  metricCaption: string;
+};
+
+export type Principle = { number: string; title: string; description: string };
+
+export type LabProject = {
+  name: string;
+  status: string;
+  description: string;
+  repoUrl: string;
+};
+
+export type ExperienceEntry = {
+  period: string;
+  role: string;
+  org: string;
+  officialTitle?: string;
+  note?: string;
+};
+
+export type Contact = {
+  heading: string;
+  description: string;
+  email: string;
+  linkedinUrl: string;
+  githubUrl: string;
+  footerNote: string;
+};
+
+export const navItems: NavItem[] = [
+  { name: "Work", link: "#work" },
+  { name: "Lab", link: "#projects" },
+  { name: "Experience", link: "#experience" },
+  { name: "Contact", link: "#contact" },
 ];
 
-export const gridItems = [
+export const hero: Hero = {
+  eyebrow: "Cloud & Platform Engineer · Azure · Bicep · .NET",
+  heading: "Secure, reusable foundations for teams building on Azure.",
+  description:
+    "I work between application teams and the central cloud team: getting workloads ready for Azure landing zones, bringing live infrastructure under Bicep and replacing manual deployments with CI/CD. I measure before I build, and verify in Azure, logs and code.",
+  ctaPrimary: { label: "Selected work", href: "#work" },
+  ctaSecondary: { label: "Get in touch", href: "#contact" },
+  meta: "Stockholm · Swedish & English · Consultant at Martin & Servera · AZ-204",
+  diagramCaption: "Fig. 00 — How I build",
+  diagramSteps: [
     {
-        id: 1,
-        title: "My Engineering Principles",
-        description: "",
-        className: "lg:col-span-3 md:col-span-6 md:row-span-4 lg:min-h-[60vh]",
-        imgClassName: "w-full h-full opacity-15",
-        titleClassName: "justify-end",
-        img: "/b1.svg",
-        spareImg: "",
+      title: "Landing zone & policy",
+      description: "Know what will be blocked before the move",
     },
     {
-        id: 2,
-        title: "Collaborative, adaptable, and async-friendly.",
-        description: "",
-        className: "lg:col-span-2 md:col-span-3 md:row-span-2",
-        imgClassName: "",
-        titleClassName: "justify-start",
-        img: "",
-        spareImg: "",
+      title: "Bicep modules",
+      description: "Reusable, reviewed, verified with what-if",
     },
     {
-        id: 3,
-        title: "Technical Ecosystem",
-        description: "Resilient, cost-optimized cloud solutions with a modern mindset.",
-        className: "lg:col-span-2 md:col-span-3 md:row-span-2",
-        imgClassName: "",
-        titleClassName: "justify-center",
-        img: "",
-        spareImg: "",
+      title: "CI/CD with OIDC",
+      description: "No stored secrets, a human gate before prod",
     },
     {
-        id: 4,
-        title: "Prioritizing clean architecture, security, and intentional design.",
-        description: "",
-        className: "lg:col-span-2 md:col-span-3 md:row-span-1",
-        imgClassName: "",
-        titleClassName: "justify-start",
-        img: "/grid.svg",
-        spareImg: "/b4.svg",
+      title: "Monitoring",
+      description: "Close the loop so failures can't hide",
     },
+  ],
+};
 
-    {
-        id: 5,
-        title: "Finalizing the FinSolve IDP event-chain with automated Logic Apps notifications and cloud-native observability",
-        description: "IDP",
-        className: "md:col-span-3 md:row-span-2",
-        imgClassName: "absolute right-0 bottom-0 md:w-96 w-60",
-        titleClassName: "justify-center md:justify-start lg:justify-center",
-        img: "/b5.svg",
-        spareImg: "/grid.svg",
-    },
-    {
-        id: 6,
-        title: "Open to new opportunities or collaborations, feel free to get in touch!",
-        description: "",
-        className: "lg:col-span-2 md:col-span-3 md:row-span-1",
-        imgClassName: "",
-        titleClassName: "justify-center md:max-w-full max-w-60 text-center",
-        img: "",
-        spareImg: "",
-    },
+export const selectedWork: WorkCase[] = [
+  {
+    tag: "CASE 01 · CAF / LANDING ZONE",
+    title: "Landing-zone readiness",
+    description:
+      "Preparing our team's move into a new Corp landing zone. I led the team's gap analysis and network design, working with the central cloud team.",
+    bullets: [
+      "Resource Graph baseline against the landing zone's Deny policies",
+      "Reusable Bicep modules for subnets, NSGs and an internal Container Apps environment",
+    ],
+    metricValue: "Before, not after",
+    metricCaption: "Blockers found before the move. Now shared with the cloud team.",
+  },
+  {
+    tag: "CASE 02 · FRONT DOOR / WAF",
+    title: "WAF as code on shared infrastructure",
+    description:
+      "Mapped WAF coverage across shared Front Door profiles and brought live configuration under Bicep.",
+    bullets: [
+      "Bicep owns only what it should; everything else is referenced as existing",
+      "Deploy scope chosen from each pipeline identity's actual RBAC",
+    ],
+    metricValue: "what-if: NoChange",
+    metricCaption: "Live config codified with zero drift, gated prod deploys.",
+  },
+  {
+    tag: "CASE 03 · DATA FACTORY / CI/CD",
+    title: "From manual changes to CI/CD",
+    description:
+      "Led independently: three ADF environments moved to one GitHub Actions pipeline with OIDC and managed identity.",
+    bullets: [
+      "Parameterised, version-controlled deployments",
+      "Every fix verified at row level, not by a green status",
+    ],
+    metricValue: "7 min cutover",
+    metricCaption: "Production switch with no data loss and no duplicates.",
+  },
 ];
 
-export const projects = [
-    {
-        id: 1,
-        title: "FinSolve – Intelligent Document Processing",
-        des: "Enterprise-grade serverless IDP system automating financial document flows. Features a resilient event-driven architecture with Azure Service Bus and Logic Apps, optimized for high scalability and extreme cost-efficiency.",
-        img: ["idp1.png", "/idp2.png", "/idp3.png", "/idp4.png"],
-        iconLists: ["/csharp.svg", "/dotnet.svg", "/azure.svg", "/bicep.png", "/az-fn.png", "/az-sb.png", "/az-cs.png"],
-        link: "https://github.com/shakana0/FinSolve.IDP",
-    },
-    {
-        id: 2,
-        title: "PulseCare – Engineering Lead & Backend",
-        des: "A digital healthcare ecosystem featuring real-time SignalR communication, secure JWT authentication, and a robust repository pattern. Led a team of 10+ developers with a focus on engineering governance and architectural integrity.",
-        img: ["/pl1.png", "/pl2.png", "/pl3.png"],
-        iconLists: ["/re.svg", "/csharp.svg", "/dotnet.svg", "/sql.svg", "/azure.svg", "/docker.png"],
-        link: "https://github.com/shakana0/PulseCare-backend",
-    },
-    {
-        id: 3,
-        title: "Product Catalog – API Optimization",
-        des: "Two API versions, both serving the same product catalog but built to demonstrate the impact of API optimization, cloud integration, and load testing",
-        img: ["/prodcat1.png", "/prodcat2.png", "/prodcat3.png", "/prodcatarch.png", "/prodcatload.png"],
-        iconLists: ["/re.svg", "/ts.svg", "/csharp.svg", "/dotnet.svg", "/sql.svg", "/azure.svg"],
-        link: "https://github.com/shakana0/ProductCatalogAPI",
-    },
-    {
-
-        id: 4,
-        title: "CursedVibes API",
-        des: "Narrative-driven fullstack API with clean architecture, Azure cloud integration, and GitHub Actions CI/CD.",
-        img: ["/cursedVibes-Diagram.png", "/character-erdiagram.png", "/cursedVibes-swagger.jpeg"],
-        iconLists: ["/csharp.svg", "/dotnet.svg", "/azure.svg", "/sql.svg", "/githubactions.svg"],
-        link: "https://github.com/shakana0/CursedVibes",
-    }
+export const principles: Principle[] = [
+  {
+    number: "— 01",
+    title: "Measure before building",
+    description: "Telemetry, SQL and Resource Graph first. Guesses don't go to prod.",
+  },
+  {
+    number: "— 02",
+    title: "Verification is the acceptance criterion",
+    description: "what-if results and row counts, not a green checkmark.",
+  },
+  {
+    number: "— 03",
+    title: "Least privilege by default",
+    description: "OIDC over secrets, scoped identities, a human gate before prod.",
+  },
+  {
+    number: "— 04",
+    title: "Close the loop",
+    description: "Alerts that would have caught it, and docs so the next team doesn't relearn it.",
+  },
 ];
 
-export const workExperience = [
-    {
-        id: 1,
-        title: "Full Stack Developer",
-        company: "SALT, Stockholm | Oct 2025 - Present",
-        desc: "Served as the technical lead in an internal full‑stack project, defining architecture, reviewing PRs, and coordinating work across the team.",
-        className: "md:col-span-2",
-        thumbnail: "/exp4.svg",
-    },
-    {
-        id: 2,
-        title: "Full Stack Developer",
-        company: "Avanade Sweden AB, Stockholm | Aug 2023 - 2025 May",
-        desc: "Delivered a fullstack feature with secure, scalable APIs, optimized SQL interactions, and Azure-integrated credential management - paired with a responsive frontend in C#/.NET and Next.js.",
-        className: "md:col-span-2",
-        thumbnail: "/exp1.svg",
-    },
-    {
-        id: 3,
-        title: "Frontend Developer Intern",
-        company: "SJ AB, Stockholm | Jan 2023 - May 2023",
-        desc: "Rebuilt and optimized the frontend of an internal tool for train status management. Improved UI performance and aligned with the company’s design system, enabling faster workflows and boosting staff productivity.",
-        className: "md:col-span-2",
-        thumbnail: "/exp3.svg",
-    },
-    {
-        id: 4,
-        title: "Frontend Developer Intern",
-        company: "Gibon, Uppsala | Aug 2022 - Oct 2022",
-        desc: "Built a frontend uptime monitor with React, Redux, and TypeScript, visualizing real-time metrics via REST API. Designed custom SVGs in Figma and led the project independently.",
-        className: "md:col-span-2",
-        thumbnail: "/exp4.svg",
-    }
+export const lab: LabProject[] = [
+  {
+    name: "Enterprise Guardrail Platform",
+    status: "IN PROGRESS",
+    description:
+      "Subscription-scoped Bicep with hub and spoke networks, Azure Policy guardrails and budgets. Next: AKS with Workload Identity and a what-if gated pipeline.",
+    repoUrl: "https://github.com/shakana0/enterprise-guardrail-platform",
+  },
+  {
+    name: "FinSolve IDP",
+    status: "IN PROGRESS",
+    description:
+      "Event-driven document pipeline: Event Grid, Service Bus topics with filters, Functions and Cosmos DB serverless. Next: content-based idempotency and dead-letter handling.",
+    repoUrl: "https://github.com/shakana0/FinSolve.IDP",
+  },
+  {
+    name: "Product Catalog API",
+    status: "RE-TESTING",
+    description:
+      "Measuring API optimisations with k6: pagination, indexing, APIM caching. Re-running the tests one change at a time in the same environment.",
+    repoUrl: "https://github.com/shakana0/ProductCatalogAPI",
+  },
 ];
 
-export const socialMedia = [
-    {
-        id: 1,
-        img: "/git.svg",
-        link: "https://github.com/shakana0",
-    },
-    {
-        id: 3,
-        img: "/link.svg",
-        link: "https://linkedin.com/in/shakana-jamal"
-    },
+export const certifications =
+  "Azure Developer Associate (AZ-204) · Azure Fundamentals (AZ-900) · Azure AI Fundamentals (AI-900) · GitHub Copilot";
+
+export const learning =
+  "Azure networking, security and the Cloud Adoption Framework / Azure Landing Zones";
+
+export const experience: ExperienceEntry[] = [
+  {
+    period: "May 2026 – present",
+    role: "Azure platform, security & IaC",
+    org: "Martin & Servera · consultant via SALT",
+    officialTitle: "Full Stack Developer",
+  },
+  {
+    period: "Oct 2025 – Jan 2026",
+    role: "Full Stack C#/.NET program",
+    org: "SALT",
+    note: "Tech lead for a team of 10 in the final project",
+  },
+  {
+    period: "Aug 2023 – May 2025",
+    role: "Software Engineer",
+    org: "Avanade Sweden",
+    note: ".NET 8 APIs with Clean Architecture, Key Vault and Application Insights",
+  },
+  {
+    period: "2022 – 2023",
+    role: "Frontend internships",
+    org: "SJ · Gibon",
+  },
 ];
+
+export const contact: Contact = {
+  heading: "Let's talk about platform work.",
+  description:
+    "Landing zones, infrastructure as code, CI/CD or a security baseline. I'm happy to hear what you're building. CV available on request.",
+  email: "shakanajamal3@gmail.com",
+  linkedinUrl: "https://linkedin.com/in/shakana-jamal",
+  githubUrl: "https://github.com/shakana0",
+  footerNote: "© 2026 Shakana Jamal Moalin · Stockholm",
+};
